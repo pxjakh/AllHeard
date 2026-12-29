@@ -1,0 +1,17 @@
+{
+  "name": "allheard",
+  "version": "1.0.0",
+  "description": "Ingredient swaps, the allergens they change, and proof that everyone on shift has heard.",
+  "private": true,
+  "type": "module",
+  "author": "Palash Jakhotia",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "make check"
+  }
+}

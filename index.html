@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>AllHeard: allergen changes, heard by the whole shift</title>
+  <meta name="description" content="When a restaurant kitchen swaps an ingredient, AllHeard shows which dishes changed allergens, gives servers the words for guests, and has each server read the change back.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#13201F">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/ui.js"></script>
+</head>
+<body>
+  <a class="skip-link" id="skip-link" href="#main">Skip to content</a>
+  <div id="top"></div>
+  <div id="notice" role="alert"></div>
+  <main id="main" tabindex="-1">
+    <noscript><p class="noscript">AllHeard runs in your browser and needs JavaScript turned on.</p></noscript>
+  </main>
+  <div id="bottom"></div>
+  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+  <div id="dialogs"></div>
+  <div id="print-root"></div>
+</body>
+</html>
