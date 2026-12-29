@@ -3,6 +3,7 @@
 const PREFIX = 'allheard-';
 const VERSION = 'v1';
 const CACHE = PREFIX + VERSION;
+const PATIENCE_MS = 4000;
 
 const APP = [
   './',
@@ -63,18 +64,24 @@ self.addEventListener('fetch', (event) => {
 async function networkFirst(event, url) {
   const { request } = event;
   const key = url.origin + url.pathname; // one copy per file, whatever the query
+  const fromCache = async () => {
+    const cache = await caches.open(CACHE);
+    return await cache.match(key)
+      ?? (request.mode === 'navigate' ? await cache.match(new URL('./', self.registration.scope).href) : undefined);
+  };
   try {
     // 'no-cache' makes the browser check with the server instead of its own copy.
-    const response = await fetch(request, { cache: 'no-cache' });
+    const network = fetch(request, { cache: 'no-cache' });
+    const slow = new Promise((resolve) => { setTimeout(resolve, PATIENCE_MS); });
+    let response = await Promise.race([network, slow]);
+    if (!response) response = await fromCache() ?? await network; // weak Wi-Fi
     if (response.ok && response.type === 'basic' && !response.redirected) {
       const copy = response.clone();
       event.waitUntil(caches.open(CACHE).then((cache) => cache.put(key, copy)).catch(() => {}));
     }
     return response;
   } catch (error) {
-    const cache = await caches.open(CACHE);
-    const saved = await cache.match(key)
-      ?? (request.mode === 'navigate' ? await cache.match(new URL('./', self.registration.scope).href) : undefined);
+    const saved = await fromCache();
     if (saved) return saved;
     throw error;
   }

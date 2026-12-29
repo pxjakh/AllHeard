@@ -8,9 +8,12 @@ const TYPES = {
   swap: ['arrow', 'Swap'], undo: ['undo', 'Undo'], heard: ['check', 'Heard'], missed: ['cross', 'Wrong answer'], shift: ['clock', 'Shift'], recipe: ['edit', 'Recipe'],
 };
 
+const shortDay = (iso) => new Date(iso).toLocaleDateString([], { month: 'short', day: 'numeric' });
+
 export function logView(ctx) {
   const { state } = ctx;
   const entries = state.shift.log.slice().reverse();
+  const today = day(ctx.now());
   return h('div', { class: 'view' },
     pageTitle('Shift log',
       h('div', { class: 'head-actions' },
@@ -21,7 +24,7 @@ export function logView(ctx) {
       ? h('ol', { class: 'timeline' }, entries.map((entry) => {
         const [mark, word] = TYPES[entry.type] || ['clock', 'Note'];
         return h('li', { class: `event event-${entry.type}` },
-          h('time', { datetime: entry.at }, time(entry.at)),
+          h('time', { datetime: entry.at }, day(entry.at) !== today && h('span', { class: 'event-day' }, shortDay(entry.at)), time(entry.at)),
           h('span', { class: 'event-type' }, icon(mark), word),
           h('p', null, entry.text));
       }))
@@ -37,7 +40,7 @@ function shiftDialog(ctx) {
   openDialog({
     title: 'Start a new shift?',
     body: [
-      h('p', null, 'The log starts again. Download the CSV first if you want to keep it.'),
+      h('p', null, 'Everyone starts with no read-backs. The log carries on, with a line marking the new shift.'),
       active > 0 ? h('fieldset', { class: 'plain' },
         h('legend', null, 'Swaps still on the rail'),
         choice(true, 'Keep them', 'The kitchen is still out. Everyone reads each one back again.'),

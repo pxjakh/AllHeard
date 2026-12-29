@@ -37,6 +37,14 @@ Plain JavaScript modules, HTML and CSS. No framework, build step, account, API k
 
 To host it, serve the repository root as static files. `vercel.json` and `netlify.toml` are included.
 
+## Submission files
+
+- [One-page business brief](submission/business_brief.pdf) (`make brief` rebuilds it)
+- [Demo video](demo/demo.mp4), 2:22, with [subtitles](demo/demo.srt) (`make video` rebuilds both)
+- [Screenshots](submission/screenshots)
+
+`make e2e` runs the browser tests. The brief, video and browser tests need Playwright and Chrome; the app does not.
+
 ## License
 
 Code: MIT, Palash Jakhotia. Typeface: [Archivo](https://github.com/Omnibus-Type/Archivo), SIL Open Font License (`fonts/OFL.txt`).

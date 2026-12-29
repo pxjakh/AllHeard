@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AllHeard: business brief</title>
+<meta name="author" content="Palash Jakhotia">
+<style>
+@font-face { font-family: Archivo; src: url("../fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+@page { size: 8.5in 11in; margin: 0; }
+:root { --ink: #13201F; --muted: #46575A; --blue: #1D4FD7; --line: #CBD4D6; --steel: #E3E8E9; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { width: 8.5in; height: 11in; padding: .46in .56in .42in; display: flex; flex-direction: column; justify-content: space-between;
+  color: var(--ink); font: 400 9.1pt/1.4 var(--face, Archivo), Arial, sans-serif; font-variant-numeric: tabular-nums; text-rendering: geometricPrecision; }
+h1, h2, h3, .tape, .big { font-stretch: 75%; font-weight: 800; line-height: 1.05; word-spacing: .05em; }
+h1 { font-size: 45pt; letter-spacing: -.01em; line-height: .86; }
+h2 { font-size: 15.5pt; margin-bottom: 5pt; }
+h3 { font-size: 12.5pt; margin-bottom: 2.5pt; }
+p { text-wrap: pretty; }
+p + p { margin-top: 4pt; }
+a { color: var(--blue); text-decoration-thickness: .5pt; text-underline-offset: 1.5pt; }
+b { font-weight: 700; }
+sup { font-size: 6.5pt; line-height: 0; }
+.nb { white-space: nowrap; }
+
+header { display: grid; grid-template-columns: 1fr 1fr; gap: .34in; align-items: end; }
+.tape { margin: 11pt -.22in 0; padding: 8pt .22in 7pt; background: var(--blue); color: #fff; font-size: 25pt;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 17%, 100% 34%, calc(100% - 6px) 52%, 100% 70%, calc(100% - 4px) 86%, 100% 100%, 0 100%, 5px 84%, 0 66%, 6px 50%, 0 32%, 4px 15%); }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: .34in; }
+.stat { display: grid; grid-template-columns: auto 1fr; gap: 10pt; align-items: center; margin-bottom: 5pt; }
+.big { font-size: 34pt; line-height: .9; letter-spacing: -.01em; }
+.stat p { font-weight: 600; line-height: 1.32; }
+
+table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 8.6pt; line-height: 1.3; }
+th, td { text-align: left; vertical-align: top; padding: 4.2pt 7pt 4.2pt 0; border-top: .6pt solid var(--line); }
+thead td { border-top: 0; }
+thead th { border-top: 0; font-size: 10.5pt; font-stretch: 75%; font-weight: 800; padding-top: 3.5pt; }
+tbody th { font-weight: 600; }
+tr > :last-child { background: var(--steel); padding-left: 8pt; }
+td:last-child { font-weight: 600; }
+.note { margin-top: 4pt; font-size: 8.5pt; line-height: 1.35; color: var(--muted); }
+
+.three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .28in; }
+.money .big { font-size: 24pt; margin-bottom: 4pt; }
+.road > div { border-top: 1.6pt solid var(--ink); padding-top: 5pt; }
+
+footer { border-top: .6pt solid var(--line); padding-top: 6pt; font-size: 8.5pt; line-height: 1.42; }
+.sign { display: flex; justify-content: space-between; margin-top: 5pt; }
+</style>
+</head>
+<body>
+<div>
+  <header>
+    <h1>AllHeard</h1>
+    <p>For owner-managers of independent restaurants<br>and cafes with 1 to 5 locations.<br>Track: Community and Social Good</p>
+  </header>
+  <div class="tape">Swap an ingredient. Everyone hears what changed.</div>
+</div>
+
+<section class="two">
+  <div>
+    <h2>A swap makes the allergen sheet wrong</h2>
+    <div class="stat"><div class="big">53.9%</div>
+    <p>of restaurant reactions in a US patient registry study happened even though staff had been told about the allergy.<sup>1</sup></p></div>
+    <p>About 6.7% of US adults had a diagnosed food allergy in 2024.<sup>2</sup> In a 2014 to 2015 CDC study of 277 restaurant managers at six sites, 25.3% had no ingredient lists or recipes for menu items, and 33.3% of 156 servers had allergy training.<sup>3</sup> UK best practice says to update allergen information when a substitution happens.<sup>4</sup></p>
+    <p><b>What we don’t know:</b> no source we found measures reactions caused by substitutions, and we have run no pilots yet.</p>
+  </div>
+  <div>
+    <h2>AllHeard gets each change read back</h2>
+    <p>The kitchen logs what ran out and what went in. AllHeard finds every dish that changed and gives servers the words to say. Each server then reads the change back.</p>
+    <p><b>The exact nut counts.</b> Walnut to cashew is flagged, though both are tree nuts.</p>
+    <p><b>Hearing takes a correct answer.</b> A server picks the true statement from three. A wrong pick doesn’t count.</p>
+    <p><b>An unread label is never treated as clear.</b> The dish shows “can’t confirm”.</p>
+    <p><b>Late arrivals owe the same read-back</b> on every active swap.</p>
+  </div>
+</section>
+
+<section>
+  <h2>What owners can use today</h2>
+  <table>
+    <colgroup><col style="width:17%"><col style="width:18%"><col style="width:17.5%"><col style="width:14%"><col style="width:16%"><col style="width:17.5%"></colgroup>
+    <thead><tr><td></td><th>Paper, group chat</th><th>AllergyMenu</th><th>FoodCore</th><th>MmowW</th><th>AllHeard</th></tr></thead>
+    <tbody>
+    <tr><th>Price per month</th><td>Free or already paid for</td><td>£15</td><td>£25 to £65</td><td>From $19</td><td>Proposed: free, or $19 per location</td></tr>
+    <tr><th>Updates allergens after a swap</th><td>By hand</td><td>No reprinting; auto-update not described*</td><td>Yes</td><td>Lists automatic change alerts</td><td>Yes, to the exact nut, fish or shellfish</td></tr>
+    <tr><th>Each server reads back each swap</th><td>Up to the team</td><td>Not described*</td><td>Not described*</td><td>Not described*</td><td>Yes</td></tr>
+    </tbody>
+  </table>
+  <p class="note">*On public pages reviewed Dec 29, 2026. We did not test these products, and the feature may exist.</p>
+</section>
+
+<section class="three money">
+  <div>
+    <h2>Business model</h2>
+    <div class="big">$19 a month</div>
+    <p><b>Pro</b>, per location: unlimited dishes, multi-phone sync and shift history. <b>Free</b>: 1&nbsp;location, up to 15 dishes. Pricing is proposed. Today’s demo has no limits, billing or sync.</p>
+  </div>
+  <div>
+    <h2>Unit economics</h2>
+    <div class="big">$15.52 left</div>
+    <p><b>Assumptions to test.</b> 82% of the $19 is left after card, billing, hosting and support. At $60 to win a customer, payback is about 4 months. Ten paying locations cover $150 a month in fixed costs, before founder pay.</p>
+  </div>
+  <div>
+    <h2>Market</h2>
+    <div class="big">$94.0M ceiling</div>
+    <p>412,498 independent US restaurants<sup>5</sup> at $228 a year each. This is a ceiling, not a forecast: it assumes every one of them pays full price.</p>
+  </div>
+</section>
+
+<section>
+  <h2>First 90 days</h2>
+  <div class="three road">
+    <div><h3>January: learn</h3><p>10 owner interviews and 3 pilot kitchens. Measure the time from swap to all heard.</p></div>
+    <div><h3>February: connect</h3><p>Sync across phones, add Spanish, and reach 10 active kitchens.</p></div>
+    <div><h3>March: charge</h3><p>Turn billing on. Reach 10 paying locations and one allergy or restaurant association partner.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p><b>Sources:</b>
+  <span class="nb">1 <a href="https://www.sciencedirect.com/science/article/abs/pii/S2213219820313507">Oriel et al., 2021</a></span> &nbsp;
+  <span class="nb">2 <a href="https://cdc.gov/nchs/products/databriefs/db545.htm">CDC Data Brief 545</a></span> &nbsp;
+  <span class="nb">3 <a href="https://www.cdc.gov/mmwr/volumes/66/wr/mm6615a2.htm">CDC MMWR, 2017</a></span> &nbsp;
+  <span class="nb">4 <a href="https://www.gov.uk/government/publications/allergen-information-for-non-prepacked-foods-best-practice/allergen-information-for-non-prepacked-foods-best-practice">GOV.UK</a></span> &nbsp;
+  <span class="nb">5 <a href="https://restaurantbusinessonline.com/operations/number-independent-restaurants-declined-23-2025">Technomic, end of 2025</a></span> &nbsp;
+  <span class="nb">Prices: <a href="https://allergymenu.app/">AllergyMenu</a>, <a href="https://foodcore.io/">FoodCore</a>, <a href="https://mmoww.net/food/library/allergen-matrix-supplier-change/en/">MmowW</a></span></p>
+  <div class="sign"><b>Palash Jakhotia</b><span>Live demo: <a href="https://pxjakh.github.io/AllHeard/">pxjakh.github.io/AllHeard</a></span><span>Code: <a href="https://github.com/pxjakh/AllHeard">github.com/pxjakh/AllHeard</a></span></div>
+</footer>
+</body>
+</html>

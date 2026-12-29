@@ -11,7 +11,9 @@ AllHeard is a static web app. Plain ES modules, no build step, no runtime depend
 | `src/sample.js` | Sample restaurant: `export function sampleState()` returns a fresh state. |
 | `src/store.js` | Validation, persistence, import and export. |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Offline use. |
-| `tests/*.test.mjs` | `node --test` suites. |
+| `tests/*.test.mjs` | `node --test` suites, including a check of the engine against a naive model over random shifts. |
+| `tests/e2e.mjs` | Browser tests, `make e2e`. Needs Playwright and Chrome. |
+| `scripts/video/`, `scripts/brief.mjs` | Rebuild the demo video and the one-page brief. |
 | `scripts/serve.mjs`, `Makefile`, `package.json` | `make start`, `make test`. |
 
 ## State (version 1)

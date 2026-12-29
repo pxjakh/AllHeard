@@ -1,0 +1,87 @@
+1
+00:00:00,600 --> 00:00:06,000
+A cafe runs out of basil pesto. The cook uses cashew pesto instead.
+
+2
+00:00:06,400 --> 00:00:12,400
+Four dishes now contain a tree nut. The allergen sheet and the servers still say they don't.
+
+3
+00:00:12,800 --> 00:00:19,400
+In a US registry study, 53.9% of restaurant reactions happened even though staff had been told about the allergy.
+
+4
+00:00:19,800 --> 00:00:24,800
+AllHeard is for small, independent kitchens with nobody whose job is compliance.
+
+5
+00:00:25,400 --> 00:00:30,600
+AllHeard closes the gap between the kitchen and the floor in three steps.
+
+6
+00:00:31,000 --> 00:00:36,800
+One: the kitchen logs what ran out and what is going in instead.
+
+7
+00:00:37,200 --> 00:00:43,000
+Two: AllHeard finds every dish that changed, down to the exact nut.
+
+8
+00:00:43,400 --> 00:00:49,600
+Three: each server reads the change back. Only a correct answer counts as heard.
+
+9
+00:00:50,400 --> 00:00:54,600
+This is the live product. It opens on a short explanation, then the demo.
+
+10
+00:00:55,000 --> 00:00:59,000
+The pesto ran out, so Maya in the kitchen picks the swap.
+
+11
+00:00:59,400 --> 00:01:03,600
+Before she logs it, she sees all four dishes that gain cashew.
+
+12
+00:01:04,000 --> 00:01:07,600
+One tap, and the whole shift owes a read-back.
+
+13
+00:01:08,000 --> 00:01:13,400
+Theo gets the change and the exact words to tell a guest.
+
+14
+00:01:13,800 --> 00:01:18,400
+A wrong answer doesn't count. Theo is asked to look again.
+
+15
+00:01:18,800 --> 00:01:22,400
+The right answer does. Theo has heard it.
+
+16
+00:01:22,800 --> 00:01:30,600
+Priya, Sam and Maya read it back too, and the shift is all heard.
+
+17
+00:01:31,000 --> 00:01:37,800
+Now a harder case. Walnut to cashew is still "tree nuts" on a chart, but AllHeard flags the different nut.
+
+18
+00:01:38,200 --> 00:01:44,800
+When a guest mentions a cashew allergy, the list already includes today's swaps.
+
+19
+00:01:45,400 --> 00:01:53,000
+Other tools update allergen data. On the pages we reviewed, none describes a read-back from each server.
+
+20
+00:01:53,400 --> 00:02:01,400
+The plan: free for one small location, then $19 a month per location. Ten paying locations cover fixed costs.
+
+21
+00:02:01,800 --> 00:02:09,600
+Next 90 days: owner interviews and three pilots, then phone sync, then ten paying locations.
+
+22
+00:02:10,600 --> 00:02:20,600
+Try it at pxjakh.github.io/AllHeard. There is nothing to sign up for or install.

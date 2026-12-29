@@ -2,7 +2,7 @@ import {
   answerReadBack, getPerson, getSwap, guestScript, pendingFor, personStatus, readBack, setOnShift, shiftStatus,
 } from '../engine.js';
 import { button, h, icon, names, plural } from './dom.js';
-import { impactList, ingredientName, pageTitle, status, tape, ticketMeta } from './parts.js';
+import { impactList, impactsToHear, ingredientName, pageTitle, status, tape, ticketMeta } from './parts.js';
 
 export function floorView(ctx) {
   const personId = ctx.route.param;
@@ -124,7 +124,7 @@ function personView(ctx, person) {
         h('article', { class: 'ticket', 'aria-label': 'The change' },
           tape(ingredientName(state, swap.outId), ingredientName(state, swap.inId), { undone }),
           ticketMeta(state, swap),
-          impactList(state, swap.impacts.filter((i) => i.severity !== 'same'), {
+          impactList(state, impactsToHear(swap), {
             undone,
             extra: (impact) => h('div', { class: 'script' },
               h('span', { class: 'script-label' }, 'Tell the guest'),
@@ -138,6 +138,8 @@ function personView(ctx, person) {
           h('p', null, h('b', null, 'Not quite, so this is not confirmed yet.'), ' Look at the ticket again, dish by dish, then pick the statement that matches it.')),
         h('div', { class: 'options', role: 'group', 'aria-labelledby': 'readback-prompt' }, question.options.map((text, i) => h('button', {
           type: 'button', class: `option${wrong.includes(i) ? ' option-wrong' : ''}`, id: `readback-option-${i}`, testid: `readback-option-${i}`,
-          disabled: wrong.includes(i), onclick: () => answer(i),
+          disabled: wrong.includes(i),
+          // The second click of a double-click can land on an option it was not aimed at.
+          onclick: (event) => { if (event.detail < 2) answer(i); },
         }, h('span', { class: 'option-mark' }, wrong.includes(i) ? icon('cross') : null), h('span', null, text, wrong.includes(i) && h('span', { class: 'option-note' }, 'Does not match the ticket'))))))));
 }

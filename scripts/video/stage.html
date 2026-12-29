@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AllHeard demo stage</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="stage.css">
+  <script type="module" src="stage.js"></script>
+</head>
+<body>
+  <div id="stage">
+    <section class="card" data-from="0" data-to="6.2">
+      <h1 data-in="0.2">The delivery<br>came up short.</h1>
+      <div class="hang" data-in="0.9">
+        <div class="rail"></div>
+        <div class="ticket big-ticket">
+          <div class="tape"><span class="tape-part"><b>OUT</b> basil pesto</span> <span class="tape-part"><b>→ IN</b> cashew pesto</span></div>
+          <p>11:40 AM. Lunch starts in twenty minutes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" data-from="6.2" data-to="12.6">
+      <h1 data-in="0.1">Four dishes changed.<br>The sheet didn't.</h1>
+      <table class="sheet" data-in="0.6">
+        <thead><tr><th>Allergen sheet</th><th>Milk</th><th>Wheat</th><th>Tree nuts</th><th>In the kitchen</th></tr></thead>
+        <tbody>
+          <tr><th>Caprese Sandwich</th><td>Yes</td><td>Yes</td><td>None</td><td data-in="1.5">Cashew</td></tr>
+          <tr><th>Green Bowl</th><td>Yes</td><td>None</td><td>None</td><td data-in="1.9">Cashew</td></tr>
+          <tr><th>Pesto Pasta</th><td>Yes</td><td>Yes</td><td>None</td><td data-in="2.3">Cashew</td></tr>
+          <tr><th>Chicken Flatbread</th><td>Yes</td><td>Yes</td><td>None</td><td data-in="2.7">Cashew</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" data-from="12.6" data-to="19.6">
+      <div class="stat">
+        <strong data-in="0.1">53.9%</strong>
+        <div>
+          <h2 data-in="0.4">of restaurant reactions happened even though staff had been told about the allergy.</h2>
+          <p data-in="1">US patient registry study, 2017 to 2019. Oriel et al., 2021.</p>
+        </div>
+      </div>
+      <p class="lower" data-in="2.4">In a CDC study, only <b>33.3%</b> of 156 servers had received food allergy training. (MMWR, 2017)</p>
+    </section>
+
+    <section class="card" data-from="19.6" data-to="25">
+      <h1 data-in="0.1">Who has this problem?</h1>
+      <p class="huge" data-in="0.5">Owner-managers of independent restaurants and cafes with 1 to 5 locations.</p>
+      <p class="lower" data-in="1.4">No compliance team. One sheet by the pass. Changes get shouted across a busy kitchen.</p>
+    </section>
+
+    <section class="card" data-from="25" data-to="31">
+      <p class="wordmark" data-in="0.1">AllHeard</p>
+      <div class="tape wide-tape" data-in="0.6">Swap an ingredient. Everyone hears what changed.</div>
+      <p class="lower" data-in="1.6">In a kitchen, "Heard" means the message landed.</p>
+    </section>
+
+    <section class="card steps-card" data-from="31" data-to="50">
+      <div class="rail"></div>
+      <div class="three">
+        <div class="ticket" data-in="0.1" data-focus="0,6">
+          <h2><span>1</span> The kitchen logs the swap</h2>
+          <div class="tape"><span class="tape-part"><b>OUT</b> basil pesto</span> <span class="tape-part"><b>→ IN</b> cashew pesto</span></div>
+          <dl><div><dt>We're out of</dt><dd>basil pesto</dd></div><div><dt>Using instead</dt><dd>cashew pesto</dd></div><div><dt>Logged by</dt><dd>Maya</dd></div></dl>
+        </div>
+        <div class="ticket" data-in="6.1" data-focus="6,12.2">
+          <h2><span>2</span> AllHeard finds every dish</h2>
+          <dl class="red"><div><dt>Caprese Sandwich</dt><dd>+ cashew</dd></div><div><dt>Green Bowl</dt><dd>+ cashew</dd></div><div><dt>Pesto Pasta</dt><dd>+ cashew</dd></div><div><dt>Chicken Flatbread</dt><dd>+ cashew</dd></div></dl>
+        </div>
+        <div class="ticket" data-in="12.3" data-focus="12.2,19">
+          <h2><span>3</span> Each server reads it back</h2>
+          <p class="ask">What should you tell guests?</p>
+          <p class="pick">Nothing new to tell guests.</p>
+          <p class="pick right" data-in="14.4">✓ Cashew pesto brings in cashew (tree nut).</p>
+          <p class="done" data-in="15.4">Heard</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card app-card" data-from="50" data-to="105">
+      <iframe id="app" title="AllHeard" src="../../index.html"></iframe>
+      <svg id="cursor" viewBox="0 0 24 24" width="46" height="46"><path d="M4 2l15 11.2-6.6.9L16 21.4l-3.1 1.4-3.5-7.3L4 20z" fill="#13201F" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <div id="ring"></div>
+    </section>
+
+    <section class="card" data-from="105" data-to="113.2">
+      <h1 data-in="0.1">What owners can use today</h1>
+      <table class="sheet compare" data-in="0.5">
+        <thead><tr><th></th><th>Paper, group chat</th><th>Allergen software*</th><th class="ours">AllHeard</th></tr></thead>
+        <tbody>
+          <tr data-in="0.9"><th>Price per month</th><td>Free</td><td>From £15 or $19</td><td class="ours">Free, or $19 (proposed)</td></tr>
+          <tr data-in="1.6"><th>Updates allergens after a swap</th><td>By hand</td><td>Often</td><td class="ours">Yes, to the exact nut or fish</td></tr>
+          <tr data-in="2.3"><th>Each server reads the swap back</th><td>Up to the team</td><td>Not described</td><td class="ours">Yes</td></tr>
+        </tbody>
+      </table>
+      <p class="fine" data-in="2.8">*AllergyMenu, FoodCore and MmowW: public pages reviewed December 29, 2026. Not tested hands-on.</p>
+    </section>
+
+    <section class="card" data-from="113.2" data-to="121.6">
+      <h1 data-in="0.1">How it pays for itself</h1>
+      <div class="figures">
+        <div data-in="0.6"><strong>$19</strong><p>a month per location for Pro. One location with up to 15 dishes is free.</p></div>
+        <div data-in="1.6"><strong>$15.52</strong><p>left per location after card, billing, hosting and support costs.</p></div>
+        <div data-in="2.6"><strong>10</strong><p>paying locations cover $150 a month in fixed costs, before founder pay.</p></div>
+      </div>
+      <p class="fine" data-in="3.2">Pricing is proposed. Costs other than Stripe's published fees are assumptions to test.</p>
+    </section>
+
+    <section class="card" data-from="121.6" data-to="130">
+      <h1 data-in="0.1">Next 90 days</h1>
+      <div class="figures months">
+        <div data-in="0.6"><h2>January: learn</h2><p>10 owner interviews. 3 pilot kitchens. Measure the time from swap to all heard.</p></div>
+        <div data-in="1.8"><h2>February: connect</h2><p>Sync across phones. Add Spanish. Reach 10 active kitchens.</p></div>
+        <div data-in="3"><h2>March: charge</h2><p>Turn billing on. 10 paying locations and one association partner.</p></div>
+      </div>
+    </section>
+
+    <section class="card outro" data-from="130" data-to="142">
+      <p class="wordmark" data-in="0.2">AllHeard</p>
+      <div class="tape wide-tape" data-in="0.7">Swap an ingredient. Everyone hears what changed.</div>
+      <p class="huge" data-in="1.5">pxjakh.github.io/AllHeard</p>
+      <p class="huge by" data-in="2.2">Built by Palash Jakhotia</p>
+    </section>
+
+    <footer id="band"><strong id="chapter"></strong><p id="cue"></p></footer>
+    <div id="fade"></div>
+  </div>
+</body>
+</html>

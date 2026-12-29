@@ -57,7 +57,7 @@ function parse() {
   const [name = '', param = ''] = window.location.hash.replace(/^#\/?/, '').split('/');
   let decoded = '';
   try { decoded = decodeURIComponent(param); } catch { /* malformed link: ignore the extra part */ }
-  return { name: ROUTES[name] ? name : 'home', param: decoded };
+  return { name: Object.hasOwn(ROUTES, name) ? name : 'home', param: decoded };
 }
 
 /** Runs a change, saves it and redraws. Returns an error message, or null. */
@@ -169,7 +169,7 @@ function shiftBanner() {
     text = 'All heard';
     more = `${names(state.people.filter((p) => p.onShift).map((p) => p.name))} read back every change.`;
   } else if (state.shift.swaps.some((w) => !w.undoneAt)) more = 'A swap is logged, but no allergens changed.';
-  return h('div', { class: `banner banner-${kind}` }, h('div', { class: 'wrap' },
+  return h('section', { class: `banner banner-${kind}`, 'aria-label': 'Shift status' }, h('div', { class: 'wrap' },
     icon({ quiet: 'equals', waiting: 'clock', heard: 'check' }[kind]),
     h('strong', { testid: 'shift-status' }, text),
     h('span', { class: 'banner-more' }, more),

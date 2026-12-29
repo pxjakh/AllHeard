@@ -5,7 +5,7 @@ import { newId } from '../store.js';
 import { openDialog } from './dialog.js';
 import { button, byName, field, h, icon, names, plural, select } from './dom.js';
 import {
-  beforeAfter, changeLines, hearing, impactList, ingredientName, pageTitle, railSwaps, status, tape, ticketMeta,
+  beforeAfter, changeLines, hearing, impactList, ingredientName, pageTitle, railSwaps, status, tape, ticketMeta, usage,
 } from './parts.js';
 import { emptyLabel, labelFrom, labelPicker, readLabel } from './picker.js';
 
@@ -119,11 +119,12 @@ export function kitchenView(ctx) {
         button('Log this swap', { class: 'btn-primary btn-large', id: 'log-swap', testid: 'log-swap', onclick: log })));
   }
 
-  const inUse = state.ingredients.filter((i) => dishesUsing(state, i.id).length).sort(byName);
+  const used = usage(state);
+  const inUse = state.ingredients.filter((i) => used.has(i.id)).sort(byName);
   const others = state.ingredients.filter((i) => i.id !== draft.outId).sort(byName);
   const users = draft.outId ? dishesUsing(state, draft.outId) : [];
 
-  const form = h('form', { class: 'swap-form', onsubmit: (e) => { e.preventDefault(); log(); } },
+  const form = h('form', { class: 'swap-form', onsubmit: (e) => { e.preventDefault(); ctx.focus('log-swap'); } },
     h('h2', { class: 'sr-only' }, 'Log a swap'),
     field('out-select', "We're out of",
       select('out-select', [{ value: '', label: 'Choose an ingredient' }, ...inUse.map((i) => ({ value: i.id, label: i.name }))], draft.outId, (value) => {

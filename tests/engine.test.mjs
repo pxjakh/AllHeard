@@ -765,3 +765,31 @@ test('a correction that cancels an impact must still be heard', async () => {
   assert.equal(engine.pendingFor(answered.state, 'theo').length, 0);
   assert.equal(engine.pendingFor(engine.newShift(state, { carry: true }, now), 'theo').length, 0);
 });
+
+describe('corrections and unusual text', () => {
+  const corrected = () => {
+    const state = confirm(swap(fixture(), 'soy-sauce', 'tamari', ['stir-fry']), 'theo', 's1');
+    return edit(state, 'tamari', { allergens: ['soy', 'wheat'] });
+  };
+
+  test('a correction back to no change is heard again, in words that say so', () => {
+    const state = corrected();
+    assert.deepEqual(pendingFor(state, 'theo'), [{ swapId: 's1', kind: 'swap' }]);
+    assert.equal(guestScript(state, 's1', 'stir-fry'),
+      'Correction: today the Stir Fry is made with tamari instead of soy sauce, and its recipe still lists wheat and soy.');
+    const { options, answerIndex } = readBack(state, 's1', 'swap');
+    assert.equal(options[answerIndex], 'Correction: the listed allergens are the same as before the swap.');
+  });
+
+  test('names lose characters that hide or reorder text, and cannot be invisible', () => {
+    const named = (name) => getIngredient(saveIngredient(fixture(), { id: 'n', name, allergens: [], checked: true }, LATER), 'n').name;
+    assert.equal(named('oat\u202E milk\u200B'), 'oat milk');
+    assert.equal(named('\u{1F468}\u200D\u{1F373} mix'), '\u{1F468}\u200D\u{1F373} mix');
+    for (const name of ['\u200B', '\u200D\u200D', '\u2067 \u2069']) assert.throws(() => named(name), /Enter a name/);
+  });
+
+  test('kinds can be written in scripts without capital letters', () => {
+    assert.equal(isToken('fish:\u9BAD'), true);
+    assert.equal(isToken('fish:Cod'), false);
+  });
+});

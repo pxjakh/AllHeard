@@ -1,6 +1,6 @@
 // Pieces shared by several views: tape, tickets, impact rows, people status.
 import {
-  dishAllergens, getDish, getIngredient, getPerson, listLabels, needsConfirmation, pendingFor, tokenLabel,
+  currentIngredients, dishAllergens, getDish, getIngredient, getPerson, listLabels, needsConfirmation, pendingFor, tokenLabel,
 } from '../engine.js';
 import { h, icon, time } from './dom.js';
 
@@ -52,8 +52,29 @@ export function changeLines(state, impact, { undone = false } = {}) {
   }
   // With an unread label nobody can say what went away.
   if (lost.length && (undone || !impact.unverified.length)) lines.push(change('lost', `No longer lists ${listLabels(lost)}`));
-  if (!lines.length) lines.push(change('same', undone ? 'Back to the recipe' : 'No allergen change'));
+  if (!lines.length) lines.push(change('same', undone ? undoneLine(state, impact.dishId) : 'No allergen change'));
   return h('ul', { class: 'changes' }, lines);
+}
+
+function undoneLine(state, dishId) {
+  const recipe = getDish(state, dishId)?.ingredientIds ?? [];
+  const current = currentIngredients(state, dishId);
+  const same = recipe.length === current.length && recipe.every((id) => current.includes(id));
+  return same ? 'Back to the recipe' : 'Another swap still changes this dish';
+}
+
+/** The impacts worth reading. After a correction that includes dishes that no longer change. */
+export function impactsToHear(swap) {
+  return swap.rev > 1 ? swap.impacts : swap.impacts.filter((impact) => impact.severity !== 'same');
+}
+
+/** How many dishes use each ingredient right now. One pass, so long menus stay quick. */
+export function usage(state) {
+  const counts = new Map();
+  for (const dish of state.dishes) {
+    for (const id of currentIngredients(state, dish.id)) counts.set(id, (counts.get(id) || 0) + 1);
+  }
+  return counts;
 }
 
 /** Dish by dish list of what a swap did. `extra(impact)` can add content per dish. */

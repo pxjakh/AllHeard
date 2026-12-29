@@ -1,4 +1,4 @@
-import { ALLERGENS, isToken, tokenLabel } from '../engine.js';
+import { ALLERGENS, isToken } from '../engine.js';
 import { h } from './dom.js';
 
 const KIND_HINT = {
@@ -8,7 +8,7 @@ const KIND_HINT = {
 };
 
 export function emptyLabel() {
-  return { read: false, none: false, picked: {}, kinds: {} };
+  return { read: false, none: false, picked: {}, kinds: {}, known: [] };
 }
 
 /** Turns a stored ingredient into the picker's draft. */
@@ -18,7 +18,9 @@ export function labelFrom(ingredient) {
   for (const token of ingredient.allergens) {
     const [group, kind] = token.split(':');
     draft.picked[group] = true;
-    if (kind) draft.kinds[group] = [draft.kinds[group], tokenLabel(token).replace(/ \([^)]*\)$/, '')].filter(Boolean).join(', ');
+    if (!kind) continue;
+    draft.kinds[group] = [draft.kinds[group], kind].filter(Boolean).join(', ');
+    draft.known.push(kind);
   }
   draft.none = ingredient.checked && ingredient.allergens.length === 0;
   return draft;
@@ -34,7 +36,7 @@ export function readLabel(draft) {
       allergens.push(id);
       continue;
     }
-    const kinds = (draft.kinds[id] || '').split(/[,;/]/).map(clean).filter(Boolean);
+    const kinds = (draft.kinds[id] || '').split(/[,;/]/).map((kind) => clean(kind, draft.known)).filter(Boolean);
     if (!kinds.length) return { allergens: [], checked: true, error: `Say which ${label.toLowerCase()} the label names. A different kind is a different allergen.` };
     for (const kind of kinds) {
       const token = `${id}:${kind}`;
@@ -46,8 +48,14 @@ export function readLabel(draft) {
   return { allergens, checked: true, error: null };
 }
 
-function clean(text) {
-  return text.trim().toLowerCase().replace(/\s+/g, ' ');
+/**
+ * One spelling per kind, so "Walnuts" on one packet and "walnut" on another are
+ * the same allergen. Kinds already stored keep the spelling they have.
+ */
+function clean(text, known) {
+  const kind = text.trim().toLowerCase().replace(/\s+/g, ' ');
+  if (known.includes(kind)) return kind;
+  return kind.replaceAll('-', ' ').replace(/ies$/, 'y').replace(/(ch|sh|us|x)es$/, '$1').replace(/([^sui])s$/, '$1').trim();
 }
 
 /** Allergen checkboxes with kind inputs. Edits `draft` in place and calls onchange. */

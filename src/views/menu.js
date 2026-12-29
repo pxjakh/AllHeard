@@ -1,12 +1,12 @@
 import {
-  ALLERGENS, currentIngredients, dishAllergens, dishesUsing, recipeAllergens, removeDish, removeIngredient, removePerson, saveDish, saveIngredient, savePerson, tokenLabel,
+  ALLERGENS, currentIngredients, dishAllergens, recipeAllergens, removeDish, removeIngredient, removePerson, saveDish, saveIngredient, savePerson, tokenLabel,
 } from '../engine.js';
 import { sampleState } from '../sample.js';
 import { exportState, importState, newId } from '../store.js';
 import { openDialog } from './dialog.js';
 import { button, byName, day, download, field, h, icon, plural, time } from './dom.js';
 import { labelDialog } from './kitchen.js';
-import { allergenLine, changedDishes, currentLine, ingredientName, pageTitle } from './parts.js';
+import { allergenLine, changedDishes, currentLine, ingredientName, pageTitle, usage } from './parts.js';
 import { emptyLabel, labelFrom, labelPicker, readLabel } from './picker.js';
 
 const TABS = [['', 'Dishes'], ['ingredients', 'Ingredients'], ['staff', 'Staff'], ['setup', 'Setup']];
@@ -53,13 +53,14 @@ function dishes(ctx) {
 
 function ingredients(ctx) {
   const { state } = ctx;
+  const uses = usage(state);
   return h('div', null,
     h('div', { class: 'list-head' },
       h('p', { class: 'view-lead' }, 'What each packet label says. Editing one updates every dish that uses it.'),
       button('Add ingredient', { id: 'add-ingredient', testid: 'add-ingredient', onclick: () => ingredientDialog(ctx) }, 'plus')),
     state.ingredients.length ? null : h('p', { class: 'empty' }, 'No ingredients yet. Add the ones your dishes use.'),
     h('ul', { class: 'rows rows-two' }, state.ingredients.slice().sort(byName).map((item) => {
-      const used = dishesUsing(state, item.id).length;
+      const used = uses.get(item.id) || 0;
       return h('li', { class: 'row' },
         h('div', { class: 'row-text' },
           h('div', { class: 'row-title' }, h('strong', null, item.name), !item.checked && h('span', { class: 'unread' }, icon('question'), 'Label not read')),
@@ -67,7 +68,7 @@ function ingredients(ctx) {
           h('p', { class: 'row-was' }, used ? `In ${plural(used, 'dish', 'dishes')}` : 'Not in a dish now')),
         item.checked
           ? button('Edit', { class: 'btn-small', id: `edit-ingredient-${item.id}`, 'aria-label': `Edit ${item.name}`, onclick: () => ingredientDialog(ctx, item) })
-          : button('Read label', { class: 'btn-small', id: `edit-ingredient-${item.id}`, 'aria-label': `Read the label of ${item.name}`, onclick: () => labelDialog(ctx, item) }));
+          : button('Read label', { class: 'btn-small', id: `edit-ingredient-${item.id}`, 'aria-label': `Read label of ${item.name}`, onclick: () => labelDialog(ctx, item) }));
     })));
 }
 
@@ -79,7 +80,7 @@ function staff(ctx) {
       button('Add person', { id: 'add-person', testid: 'add-person', onclick: () => personDialog(ctx) }, 'plus')),
     state.people.length ? null : h('p', { class: 'empty' }, 'No staff yet. Add the first person.'),
     h('ul', { class: 'rows rows-two' }, state.people.map((p) => h('li', { class: 'row' },
-      h('div', { class: 'row-text' }, h('div', { class: 'row-title' }, h('strong', null, p.name)), h('p', null, `${p.role}, ${p.onShift ? 'on shift' : 'off shift'}`)),
+      h('div', { class: 'row-text' }, h('div', { class: 'row-title' }, h('strong', null, p.name)), h('p', null, `${p.role || 'No role'}, ${p.onShift ? 'on shift' : 'off shift'}`)),
       button('Edit', { class: 'btn-small', id: `edit-person-${p.id}`, 'aria-label': `Edit ${p.name}`, onclick: () => personDialog(ctx, p) })))));
 }
 
@@ -200,7 +201,7 @@ function dishDialog(ctx, dish) {
   });
   list.append(...rows.map((r) => r.row));
   tally();
-  const search = h('input', { type: 'search', id: 'dish-search', autocomplete: 'off', oninput: (e) => { const q = e.target.value.trim().toLowerCase(); for (const r of rows) r.row.hidden = !r.text.includes(q); } });
+  const search = h('input', { type: 'search', id: 'dish-search', autocomplete: 'off', onkeydown: (e) => { if (e.key === 'Enter') e.preventDefault(); }, oninput: (e) => { const q = e.target.value.trim().toLowerCase(); for (const r of rows) r.row.hidden = !r.text.includes(q); } });
   const swapped = dish && currentIngredients(state, dish.id).join() !== dish.ingredientIds.join();
 
   openDialog({

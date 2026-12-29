@@ -16,7 +16,9 @@ export const ALLERGENS = [
 
 const GROUP_SINGULAR = { 'tree-nuts': 'tree nut', fish: 'fish', shellfish: 'shellfish' };
 const SEVERITIES = ['same', 'removed', 'unverified', 'alert']; // mildest first
-const KIND_PATTERN = /^\p{Ll}[\p{Ll}\p{M}' -]*$/u;
+const KIND_PATTERN = /^[\p{Ll}\p{Lo}][\p{Ll}\p{Lo}\p{M}' -]*$/u; // lower case, or a script without case
+// Characters that hide or reorder text. Joiners stay: emoji and some scripts need them.
+const HIDDEN = /[\u0000-\u001F\u007F-\u009F\u200B\u2060-\u2069\u202A-\u202E\uFEFF]/g;
 const MAX_NAME = 80;
 const MAX_KIND = 40;
 const MAX_LOG = 2000; // oldest entries drop off, so saved data stays small
@@ -428,6 +430,11 @@ export function guestScript(state, swapId, dishId) {
   }
   if (news) return `${lead}${news}.`;
   if (impact.severity === 'same' && !undone) {
+    if (swap.rev > 1) {
+      // Staff may have told guests something else, so repeat the list in full.
+      const listed = current.tokens.length ? listLabels(current.tokens) : 'none of the nine major allergens';
+      return `Correction: today the ${name} ${madeWith}, and ${words.its} recipe still lists ${listed}.`;
+    }
     return `${lead}. The allergens listed in ${words.its} recipe have not changed.`;
   }
   return `${lead}. ${currentListing(state, current, capitalise(words.its))}`;
@@ -460,7 +467,7 @@ export function readBack(state, swapId, kind) {
 
   const [correct, ...wrong] = undo
     ? statements(state, impacts, swap.outId, swap.inId, true)
-    : statements(state, impacts, swap.inId, swap.outId, false);
+    : statements(state, impacts, swap.inId, swap.outId, false, swap.rev > 1);
   const seed = [...swap.id].reduce((sum, char) => sum + char.codePointAt(0), undo ? 1 : 0);
   const answerIndex = seed % 3;
   const options = [...wrong];
@@ -473,7 +480,7 @@ function requireKind(kind) {
 }
 
 /** The right statement first, then two wrong ones. */
-function statements(state, impacts, arrivingId, leavingId, undo) {
+function statements(state, impacts, arrivingId, leavingId, undo, corrected = false) {
   const [arriving, leaving] = [arrivingId, leavingId].map((id) => ingredientName(state, id));
   const came = sortTokens(unionOf(impacts, undo ? 'lost' : 'gained'));
   const went = sortTokens(unionOf(impacts, undo ? 'gained' : 'lost'));
@@ -510,7 +517,9 @@ function statements(state, impacts, arrivingId, leavingId, undo) {
     ? [`${capitalise(listLabels(remaining))} ${beFor(remaining)} still listed in ${recipe}, from another ingredient.`]
     : [];
   const right = [...describe(came, gone), ...stillListed].join(' ');
-  const nothingNew = 'Nothing new to tell guests: the listed allergens are the same as before.';
+  const nothingNew = corrected && !came.length && !went.length
+    ? 'Correction: the listed allergens are the same as before the swap.'
+    : 'Nothing new to tell guests: the listed allergens are the same as before.';
 
   if (came.length) return [right, nothingNew, describe(gone, came).join(' ')];
   if (went.length) return [right, noNeedToAsk(went), brings(went)];
@@ -598,7 +607,8 @@ export function guestCheck(state, wanted) {
 
 function cleanText(value, what) {
   if (value !== undefined && value !== null && typeof value !== 'string') throw new Error(`Enter text for ${what}.`);
-  const text = (value ?? '').trim().replace(/\s+/g, ' ');
+  const text = (value ?? '').replace(/\s+/g, ' ').replace(HIDDEN, '').trim();
+  if (!/[^\p{Cf}\p{Z}\p{M}]/u.test(text)) return '';
   if (text.length > MAX_NAME) throw new Error(`Keep ${what} to ${MAX_NAME} characters or fewer.`);
   return text;
 }
